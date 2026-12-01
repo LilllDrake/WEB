@@ -1,7 +1,10 @@
-# ToDo-лист «Доска задач»
+# ToDo-лист "Доска задач"
 
 Лабораторная работа №2 по веб-программированию - ToDo-лист в виде доски со стикерами.
 
+## Просмотр
+
+Ссылка для просмотра сайта: https://lillldrake.github.io/WEB/lab_2
 
 ## Возможности
 
@@ -46,10 +49,6 @@
 | localStorage | `saveTasks`, `loadTasks` (JSON) |
 | Drag-and-drop | `addDragAndDrop`, `moveTask`; кнопки ↑ ↓ — `moveByStep` |
 
-
-## Как запустить
-
-Открыть `index.html` в браузере - сборка не нужна.
 
 ## Структура
 
