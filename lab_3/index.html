@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Слияние чисел — лабораторная работа 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <!-- Часть 1. Макет и верстка -->
+    <header class="game-header">
+      <h1>Слияние чисел</h1>
+      <p>Объединяй одинаковые числа и набирай очки.</p>
+    </header>
+
+    <div class="toolbar">
+      <p class="score">Очки <strong id="score" aria-live="polite">0</strong></p>
+      <button id="leaders-button" type="button">Рекорды</button>
+    </div>
+
+    <div class="actions">
+      <button id="restart-button" type="button">Начать заново</button>
+      <button id="undo-button" type="button" disabled>Отменить ход</button>
+    </div>
+
+    <div id="board" class="board" aria-label="Игровое поле 4 на 4">
+      <!-- Клетки и плитки создаются в JavaScript. -->
+      <div id="grid" class="grid" aria-hidden="true"></div>
+      <div id="tiles" class="tiles"></div>
+    </div>
+
+    <p class="keyboard-help">Управление стрелками на клавиатуре.</p>
+    <div id="mobile-controls" class="mobile-controls" aria-label="Управление игрой">
+      <button class="up" type="button" data-direction="up" aria-label="Вверх">↑</button>
+      <button class="left" type="button" data-direction="left" aria-label="Влево">←</button>
+      <button class="down" type="button" data-direction="down" aria-label="Вниз">↓</button>
+      <button class="right" type="button" data-direction="right" aria-label="Вправо">→</button>
+    </div>
+    <p id="storage-message" class="storage-message" role="status" hidden></p>
+
+    <!-- Часть 3. Окончание игры и сохранение результата -->
+    <dialog id="game-over-dialog" aria-labelledby="game-over-title">
+      <h2 id="game-over-title">Игра окончена</h2>
+      <p id="game-over-message" role="status">Возможных ходов больше нет.</p>
+      <p>Набрано очков <strong id="final-score">0</strong></p>
+      <form id="result-form">
+        <label for="player-name">Имя игрока</label>
+        <input id="player-name" type="text" maxlength="30" required autocomplete="nickname">
+        <button type="submit">Сохранить результат</button>
+      </form>
+      <div class="dialog-actions">
+        <button id="game-over-restart" type="button">Начать заново</button>
+        <button id="game-over-leaders" type="button">Рекорды</button>
+      </div>
+    </dialog>
+
+    <!-- Часть 4. Таблица десяти лучших результатов -->
+    <dialog id="leaders-dialog" aria-labelledby="leaders-title">
+      <h2 id="leaders-title">Таблица рекордов</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th scope="col">Имя</th><th scope="col">Очки</th><th scope="col">Дата</th></tr>
+          </thead>
+          <tbody id="leaders-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-leaders">Сохранённых результатов пока нет.</p>
+      <button id="close-leaders" type="button">Закрыть</button>
+    </dialog>
+  </main>
+</body>
+</html>

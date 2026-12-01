@@ -1,0 +1,258 @@
+/* Часть 1. Макет и верстка */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  font-family: Arial, sans-serif;
+  color: #233344;
+  background: #f0f4f8;
+}
+
+.game {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+}
+
+.game-header p {
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #476382;
+  border-radius: 6px;
+  color: #fff;
+  background: #345879;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #244462;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #d87c20;
+  outline-offset: 3px;
+}
+
+.toolbar, .actions, .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.score {
+  margin: 0;
+  font-size: 18px;
+}
+
+.score strong {
+  margin-left: 10px;
+  font-size: 28px;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.board {
+  --gap: 10px;
+  --cell-size: calc((100% - 3 * var(--gap)) / 4);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 8px;
+  background: #b7c8d7;
+}
+
+.grid, .tiles {
+  position: absolute;
+  inset: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.cell {
+  border-radius: 5px;
+  background: #dce5ed;
+}
+
+/* Часть 5. Цвета и анимация плиток */
+.tile {
+  position: absolute;
+  left: calc(var(--col) * (var(--cell-size) + var(--gap)));
+  top: calc(var(--row) * (var(--cell-size) + var(--gap)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border-radius: 5px;
+  font-size: clamp(24px, 7vw, 36px);
+  font-weight: bold;
+  transition: transform 160ms ease-in-out;
+}
+
+.tile.small-number {
+  font-size: clamp(18px, 5vw, 27px);
+}
+
+.tile.merged {
+  animation: merge 180ms ease-out;
+}
+
+.tile.new {
+  animation: appear 180ms ease-out;
+}
+
+@keyframes merge {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.keyboard-help, .storage-message {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Часть 1. Модальные окна */
+dialog {
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 32px);
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid #b7c8d7;
+  border-radius: 8px;
+  color: #233344;
+  background: #fff;
+}
+
+dialog::backdrop {
+  background: rgb(20 35 50 / 55%);
+}
+
+dialog h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+}
+
+form label, form input, form button {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+input {
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #778899;
+  border-radius: 4px;
+}
+
+.dialog-actions {
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #dce5ed;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th:first-child {
+  width: 40%;
+}
+
+/* Часть 1. Адаптивность и мобильное управление */
+.mobile-controls {
+  display: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .keyboard-help {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 54px);
+    grid-template-rows: repeat(2, 48px);
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .mobile-controls button {
+    padding: 4px;
+    font-size: 25px;
+    touch-action: manipulation;
+  }
+
+  .up { grid-column: 2; grid-row: 1; }
+  .left { grid-column: 1; grid-row: 2; }
+  .down { grid-column: 2; grid-row: 2; }
+  .right { grid-column: 3; grid-row: 2; }
+}
+
+@media (max-width: 380px) {
+  body { padding: 18px 12px; }
+  h1 { font-size: 28px; }
+  .actions button { padding: 10px 6px; font-size: 14px; }
+  .board { --gap: 7px; }
+  dialog { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; animation: none; }
+}

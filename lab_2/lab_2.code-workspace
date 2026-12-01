@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "lab_2",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "lab_2"
+	}
+}
